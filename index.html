@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天赐佳名 - 专业宝宝起名</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #c0392b;
+            --primary-dark: #96281b;
+            --gold: #d4a017;
+            --gold-light: #f4d03f;
+            --dark: #1a1a2e;
+            --darker: #0f0f1e;
+            --card-bg: rgba(255,255,255,0.06);
+            --text: #e8e8e8;
+            --text-dim: #aaa;
+            --wood: #2ecc71;
+            --fire: #e74c3c;
+            --earth: #d4a017;
+            --metal: #ecf0f1;
+            --water: #3498db;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        /* ===== Header ===== */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            border-bottom: 2px solid var(--gold);
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        .logo span { color: var(--primary); }
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--gold); }
+        /* ===== Hero ===== */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: radial-gradient(ellipse at center, rgba(192,57,43,0.15) 0%, transparent 70%);
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+            letter-spacing: 4px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* ===== Container ===== */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        /* ===== Card ===== */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212,160,23,0.2);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(6px);
+        }
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212,160,23,0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title .icon { font-size: 1.5rem; }
+        /* ===== Form ===== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full { grid-column: 1 / -1; }
+        label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+        }
+        input, select {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus { border-color: var(--gold); }
+        select option { background: #222; }
+        .gender-group { display: flex; gap: 12px; }
+        .gender-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+            color: var(--text-dim);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .gender-btn.active-male {
+            border-color: var(--water);
+            background: rgba(52,152,219,0.15);
+            color: #fff;
+        }
+        .gender-btn.active-female {
+            border-color: #e91e8f;
+            background: rgba(233,30,143,0.15);
+            color: #fff;
+        }
+        .btn-primary {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 28px auto 0;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(192,57,43,0.4);
+        }
+        /* ===== Results ===== */
+        #results { display: none; }
+        #results.show { display: block; }
+        /* Bazi Chart */
+        .bazi-chart {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            text-align: center;
+        }
+        .pillar {
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 16px 8px;
+            border: 1px solid rgba(212,160,23,0.15);
+        }
+        .pillar-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+        }
+        .pillar-stem {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .pillar-branch {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .pillar-element {
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 2px 0;
+        }
+        .el-wood { background: rgba(46,204,113,0.2); color: var(--wood); }
+        .el-fire { background: rgba(231,76,60,0.2); color: var(--fire); }
+        .el-earth { background: rgba(212,160,23,0.2); color: var(--earth); }
+        .el-metal { background: rgba(236,240,241,0.2); color: var(--metal); }
+        .el-water { background: rgba(52,152,219,0.2); color: var(--water); }
+        .stem-color-wood { color: var(--wood); }
+        .stem-color-fire { color: var(--fire); }
+        .stem-color-earth { color: var(--earth); }
+        .stem-color-metal { color: var(--metal); }
+        .stem-color-water { color: var(--water); }
+        /* Hidden Stems */
+        .hidden-stems {
+            margin-top: 8px;
+            font-size: 0.8rem;
+        }
+        .hidden-stems span {
+            display: inline-block;
+            margin: 2px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.06);
+        }
+        /* Nayin */
+        .nayin {
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+        /* Five Elements */
+        .wuxing-bar-group { margin-bottom: 14px; }
+        .wuxing-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .wuxing-bar {
+            height: 10px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .wuxing-bar-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.8s ease;
+        }
+        .wuxing-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .wuxing-tag {
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .wuxing-tag.strong { border: 1px solid; }
+        .wuxing-tag.weak {
+            border: 1px dashed;
+            opacity: 0.7;
+        }
+        .wuxing-tag.missing {
+            border: 2px dashed var(--primary);
+            background: rgba(192,57,43,0.1);
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        /* Ten Gods */
+        .shishen-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            text-align: center;
+        }
+        .shishen-item {
+            padding: 10px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 8px;
+        }
+        .shishen-label { font-size: 0.8rem; color: var(--text-dim); }
+        .shishen-value { font-size: 1rem; margin-top: 4px; color: var(--gold-light); }
+        /* Dayun */
+        .dayun-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 0 12px;
+        }
+        .dayun-item {
+            min-width: 72px;
+            padding: 10px 8px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.08);
+            flex-shrink: 0;
+        }
+        .dayun-age { font-size: 0.75rem; color: var(--text-dim); }
+        .dayun-gz { font-size: 1.1rem; font-weight: 600; margin: 4px 0; }
+        .dayun-el { font-size: 0.7rem; }
+        /* Names */
+        .name-section { position: relative; }
+        .name-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px;
+        }
+        .name-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,160,23,0.15);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .name-card:hover { transform: translateY(-3px); }
+        .name-char {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .name-pinyin { font-size: 0.85rem; color: var(--text-dim); }
+        .name-meaning {
+            font-size: 0.82rem;
+            color: var(--text);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+        .name-elements {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .name-el-tag {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        /* Premium Lock */
+        .premium-lock {
+            position: relative;
+            overflow: hidden;
+        }
+        .premium-lock.locked {
+            max-height: 260px;
+        }
+        .premium-lock.locked::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70%;
+            background: linear-gradient(to bottom, transparent, var(--darker) 60%);
+            pointer-events: none;
+        }
+        .premium-btn-wrap {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn-gold {
+            display: inline-block;
+            padding: 12px 36px;
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212,160,23,0.4);
+        }
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .price-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,160,23,0.2);
+            border-radius: 14px;
+            padding: 28px 22px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .price-card:hover { transform: translateY(-4px); }
+        .price-card.featured {
+            border-color: var(--gold);
+            background: rgba(212,160,23,0.08);
+        }
+        .price-card h3 { color: var(--gold); margin-bottom: 10px; }
+        .price-amount {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+        .price-amount small { font-size: 0.9rem; font-weight: 400; }
+        .price-features {
+            list-style: none;
+            margin: 16px 0;
+            text-align: left;
+        }
+        .price-features li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+        .price-features li::before {
+            content: '✓ ';
+            color: var(--wood);
+            font-weight: 700;
+        }
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: var(--dark);
+            border: 1px solid rgba(212,160,23,0.3);
+            border-radius: 16px;
+            padding: 36px;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+        .modal h2 { color: var(--gold); margin-bottom: 16px; }
+        .modal p { color: var(--text-dim); margin-bottom: 20px; }
+        .qr-placeholder {
+            width: 180px;
+            height: 180px;
+            margin: 16px auto;
+            background: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 0.9rem;
+        }
+        .pay-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .pay-tab {
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: transparent;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .pay-tab.active {
+            border-color: var(--gold);
+            background: rgba(212,160,23,0.15);
+            color: var(--gold);
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.8rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .bazi-chart { grid-template-columns: repeat(2, 1fr); }
+            .shishen-grid { grid-template-columns: repeat(2, 1fr); }
+            .card { padding: 20px; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(212,160,23,0.3); border-radius: 3px; }
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.6s ease forwards; }
+        .dayun-active { border-color: var(--gold) !important; background: rgba(212,160,23,0.1) !important; }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="header-inner">
+        <a href="#" class="logo"><span>天赐</span>佳名</a>
+        <nav>
+            <a href="#input-section">排盘</a>
+            <a href="#pricing-section">价格</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>专业八字起名</h1>
+    <p>根据宝宝生辰八字精准排盘，分析五行喜忌，为您推荐寓意美好、五行相合的好名字</p>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+    <!-- Input Form -->
+    <div class="card" id="input-section">
+        <div class="card-title"><span class="icon">📅</span> 宝宝出生信息</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>出生日期</label>
+                <input type="date" id="birthDate" value="2024-06-15">
+            </div>
+            <div class="form-group">
+                <label>出生时间</label>
+                <select id="birthHour">
+                    <option value="0">子时 (23:00-01:00)</option>
+                    <option value="1">丑时 (01:00-03:00)</option>
+                    <option value="3">寅时 (03:00-05:00)</option>
+                    <option value="5">卯时 (05:00-07:00)</option>
+                    <option value="7">辰时 (07:00-09:00)</option>
+                    <option value="9">巳时 (09:00-11:00)</option>
+                    <option value="11" selected>午时 (11:00-13:00)</option>
+                    <option value="13">未时 (13:00-15:00)</option>
+                    <option value="15">申时 (15:00-17:00)</option>
+                    <option value="17">酉时 (17:00-19:00)</option>
+                    <option value="19">戌时 (19:00-21:00)</option>
+                    <option value="21">亥时 (21:00-23:00)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>姓氏</label>
+                <input type="text" id="surname" placeholder="请输入姓氏" value="李">
+            </div>
+            <div class="form-group">
+                <label>性别</label>
+                <div class="gender-group">
+                    <div class="gender-btn active-male" id="genderMale" onclick="setGender('male')">👦 男</div>
+                    <div class="gender-btn" id="genderFemale" onclick="setGender('female')">👧 女</div>
+                </div>
+            </div>
+        </div>
+        <button class="btn-primary" onclick="doAnalysis()">开始排盘分析</button>
+    </div>
+
+    <!-- Results -->
+    <div id="results">
+
+        <!-- Bazi Chart -->
+        <div class="card fade-in">
+            <div class="card-title"><span class="icon">🔮</span> 八字排盘</div>
+            <div class="bazi-chart" id="baziChart"></div>
+            <div style="margin-top:18px;">
+                <div class="card-title" style="font-size:1rem;"><span class="icon">📜</span> 十神</div>
+                <div class="shishen-grid" id="shishenGrid"></div>
+            </div>
+        </div>
+
+        <!-- Five Elements -->
+        <div class="card fade-in">
+            <div class="card-title"><span class="icon">☯️</span> 五行分析</div>
+            <div id="wuxingBars"></div>
+            <div class="wuxing-summary" id="wuxingSummary"></div>
+        </div>
+
+        <!-- Dayun -->
+        <div class="card fade-in">
+            <div class="card-title"><span class="icon">🔄</span> 大运排列</div>
+            <div class="dayun-scroll" id="dayunList"></div>
+        </div>
+
+        <!-- Free Names Preview -->
+        <div class="card fade-in">
+            <div class="card-title"><span class="icon">✨</span> 推荐名字（免费预览）</div>
+            <div class="name-grid" id="freeNames"></div>
+        </div>
+
+        <!-- Premium Names (Locked) -->
+        <div class="card fade-in name-section" id="premiumSection">
+            <div class="card-title"><span class="icon">👑</span> 精选名字（高级版）</div>
+            <div class="premium-lock locked" id="premiumLock">
+                <div class="name-grid" id="premiumNames"></div>
+            </div>
+            <div class="premium-btn-wrap" id="premiumBtnWrap">
+                <button class="btn-gold" onclick="openPayModal()">🔓 解锁完整名字推荐</button>
+            </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="card fade-in" id="pricing-section">
+            <div class="card-title"><span class="icon">💎</span> 服务套餐</div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>基础版</h3>
+                    <div class="price-amount">免费</div>
+                    <ul class="price-features">
+                        <li>八字排盘</li>
+                        <li>五行分析</li>
+                        <li>大运排列</li>
+                        <li>3个推荐名字</li>
+                    </ul>
+                </div>
+                <div class="price-card featured">
+                    <h3>精选版</h3>
+                    <div class="price-amount">¥68 <small>/次</small></div>
+                    <ul class="price-features">
+                        <li>基础版全部功能</li>
+                        <li>10个精选名字推荐</li>
+                        <li>名字五行详解</li>
+                        <li>名字寓意解析</li>
+                        <li>三才五格分析</li>
+                    </ul>
+                    <button class="btn-gold" onclick="openPayModal()" style="width:100%;margin-top:8px;">立即购买</button>
+                </div>
+                <div class="price-card">
+                    <h3>大师版</h3>
+                    <div class="price-amount">¥198 <small>/次</small></div>
+                    <ul class="price-features">
+                        <li>精选版全部功能</li>
+                        <li>大师一对一分析</li>
+                        <li>起名方案定制</li>
+                        <li>改名建议</li>
+                        <li>终身运势简析</li>
+                    </ul>
+                    <button class="btn-gold" onclick="openPayModal()" style="width:100%;margin-top:8px;">立即购买</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="payModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closePayModal()">&times;</button>
+        <h2>选择支付方式</h2>
+        <div class="pay-tabs">
+            <div class="pay-tab active" onclick="switchPay('wechat')">微信支付</div>
+            <div class="pay-tab" onclick="switchPay('alipay')">支付宝</div>
+        </div>
+        <div class="qr-placeholder" id="qrCode">
+            <div style="text-align:center;line-height:1.6;">
+                <div style="font-size:2rem;">💚</div>
+                <div>微信支付</div>
+                <div style="font-size:0.8rem;color:#888;">（演示模式）</div>
+            </div>
+        </div>
+        <p style="font-size:0.9rem;">扫码支付后，点击下方按钮解锁</p>
+        <button class="btn-gold" onclick="confirmPay()" style="width:100%;">我已完成支付</button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>天赐佳名 &copy; 2026 · 专业八字起名服务</p>
+    <p style="margin-top:4px;">本站排盘仅供参考，起名需结合家庭文化与个人喜好</p>
+</footer>
+
+<script>
+// ============================================================
+// DATA TABLES
+// ============================================================
+const TIAN_GAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const DI_ZHI   = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const WX_GAN   = ['木','木','火','火','土','土','金','金','水','水'];
+const WX_ZHI   = ['水','土','木','木','土','火','火','土','金','金','土','水'];
+
+// 地支藏干
+const CANG_GAN = {
+    '子': ['癸'],
+    '丑': ['己','癸','辛'],
+    '寅': ['甲','丙','戊'],
+    '卯': ['乙'],
+    '辰': ['戊','乙','癸'],
+    '巳': ['丙','戊','庚'],
+    '午': ['丁','己'],
+    '未': ['己','丁','乙'],
+    '申': ['庚','壬','戊'],
+    '酉': ['辛'],
+    '戌': ['戊','辛','丁'],
+    '亥': ['壬','甲']
+};
+
+// 纳音六十甲子
+const NAYIN = [
+    '海中金','炉中火','大林木','路旁土','剑锋金','山头火',
+    '涧下水','城头土','白蜡金','杨柳木','泉中水','屋上土',
+    '霹雳火','松柏木','长流水','沙中金','山下火','平地木',
+    '壁上土','金箔金','覆灯火','天河水','大驿土','钗钏金',
+    '桑拓木','大溪水','沙中土','天上火','石榴木','大海水'
+];
+
+const WX_NAMES = ['木','火','土','金','水'];
+const WX_COLORS = { '木':'el-wood','火':'el-fire','土':'el-earth','金':'el-metal','水':'el-water' };
+const WX_STEM_COLORS = { '木':'stem-color-wood','火':'stem-color-fire','土':'stem-color-earth','金':'stem-color-metal','水':'stem-color-water' };
+const SHENG_XIAO_MAP = {
+    '子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龙','巳':'蛇',
+    '午':'马','未':'羊','申':'猴','酉':'鸡','戌':'狗','亥':'猪'
+};
+
+// ============================================================
+// NAME DATABASE
+// ============================================================
+const NAME_DB = {
+    '木': [
+        {ch:'林',py:'lín',mean:'树木丛生，寓意生机勃勃、繁盛'},
+        {ch:'森',py:'sēn',mean:'树木众多，寓意茂盛、繁荣'},
+        {ch:'松',py:'sōng',mean:'松树常青，寓意坚韧不拔、长寿'},
+        {ch:'柏',py:'bǎi',mean:'柏树常绿，寓意坚毅、高洁'},
+        {ch:'桐',py:'tóng',mean:'梧桐树，寓意高洁、有才华'},
+        {ch:'楠',py:'nán',mean:'楠木珍贵，寓意尊贵、稳重'},
+        {ch:'枫',py:'fēng',mean:'枫树，寓意成熟、优美'},
+        {ch:'栩',py:'xǔ',mean:'栩栩如生，寓意生动、有灵气'},
+        {ch:'彬',py:'bīn',mean:'文质彬彬，寓意文雅有礼'},
+        {ch:'萱',py:'xuān',mean:'萱草，寓意忘忧、快乐'},
+        {ch:'菲',py:'fēi',mean:'花草茂盛，寓意美丽、芬芳'},
+        {ch:'薇',py:'wēi',mean:'蔷薇花，寓意美丽、坚强'},
+        {ch:'芸',py:'yún',mean:'芸草，寓意勤劳、有才华'},
+        {ch:'若',py:'ruò',mean:'如若，寓意优雅、从容'},
+        {ch:'蕊',py:'ruǐ',mean:'花蕊，寓意珍贵、美好'},
+        {ch:'莉',py:'lì',mean:'茉莉花，寓意纯洁、芬芳'},
+        {ch:'菁',py:'jīng',mean:'菁华，寓意精华、出众'},
+        {ch:'棋',py:'qí',mean:'棋艺，寓意聪慧、善谋'},
+        {ch:'楚',py:'chǔ',mean:'清晰秀美，寓意楚楚动人'},
+        {ch:'楷',py:'kǎi',mean:'楷模楷书，寓意为人正直'},
+        {ch:'彦',py:'yàn',mean:'有才学的人，寓意才华出众'},
+        {ch:'梓',py:'zǐ',mean:'梓树，寓意成才、故乡'},
+        {ch:'荣',py:'róng',mean:'繁荣光荣，寓意兴旺'},
+        {ch:'芊',py:'qiān',mean:'草木茂盛，寓意生机勃勃'},
+        {ch:'芷',py:'zhǐ',mean:'白芷香草，寓意高洁优雅'},
+    ],
+    '火': [
+        {ch:'煜',py:'yù',mean:'光耀照耀，寓意光明灿烂'},
+        {ch:'炜',py:'wěi',mean:'光辉灿烂，寓意光明伟大'},
+        {ch:'烨',py:'yè',mean:'火光光辉，寓意光明磊落'},
+        {ch:'炎',py:'yán',mean:'火焰，寓意热情旺盛'},
+        {ch:'昊',py:'hào',mean:'广大天空，寓意胸怀广阔'},
+        {ch:'旭',py:'xù',mean:'初升太阳，寓意朝气蓬勃'},
+        {ch:'晗',py:'hán',mean:'天将亮，寓意充满希望'},
+        {ch:'晴',py:'qíng',mean:'天气晴朗，寓意阳光快乐'},
+        {ch:'暖',py:'nuǎn',mean:'温暖，寓意和煦有爱心'},
+        {ch:'昕',py:'xīn',mean:'黎明，寓意新的希望'},
+        {ch:'灿',py:'càn',mean:'灿烂光彩，寓意光辉夺目'},
+        {ch:'灵',py:'líng',mean:'灵活灵巧，寓意聪慧伶俐'},
+        {ch:'焕',py:'huàn',mean:'焕发光彩，寓意精神饱满'},
+        {ch:'熙',py:'xī',mean:'光明兴盛，寓意繁荣昌盛'},
+        {ch:'瑶',py:'yáo',mean:'美玉，寓意珍贵美好'},
+        {ch:'彤',py:'tóng',mean:'红色，寓意热情活泼'},
+        {ch:'辉',py:'huī',mean:'光辉辉煌，寓意成就斐然'},
+        {ch:'明',py:'míng',mean:'光明明亮，寓意聪明光明'},
+        {ch:'耀',py:'yào',mean:'光耀照耀，寓意出类拔萃'},
+        {ch:'晓',py:'xiǎo',mean:'拂晓知晓，寓意通达明智'},
+        {ch:'宁',py:'níng',mean:'安宁宁静，寓意平安祥和'},
+        {ch:'丹',py:'dān',mean:'红色丹心，寓意赤诚忠心'},
+        {ch:'曦',py:'xī',mean:'晨光，寓意光明希望'},
+        {ch:'乐',py:'lè',mean:'快乐音乐，寓意欢乐和谐'},
+    ],
+    '土': [
+        {ch:'坤',py:'kūn',mean:'大地坤德，寓意厚德载物'},
+        {ch:'城',py:'chéng',mean:'城市城墙，寓意坚固可靠'},
+        {ch:'峰',py:'fēng',mean:'山峰，寓意高大杰出'},
+        {ch:'岩',py:'yán',mean:'岩石，寓意坚毅稳重'},
+        {ch:'磊',py:'lěi',mean:'光明磊落，寓意坦荡正直'},
+        {ch:'远',py:'yuǎn',mean:'远大深远，寓意志向远大'},
+        {ch:'安',py:'ān',mean:'安定安全，寓意平安稳定'},
+        {ch:'宇',py:'yǔ',mean:'宇宙天地，寓意胸怀广阔'},
+        {ch:'辰',py:'chén',mean:'时辰星辰，寓意时光美好'},
+        {ch:'轩',py:'xuān',mean:'高大轩昂，寓意气宇轩昂'},
+        {ch:'峻',py:'jùn',mean:'高大严峻，寓意刚毅威严'},
+        {ch:'崇',py:'chóng',mean:'崇高尊崇，寓意品德高尚'},
+        {ch:'岳',py:'yuè',mean:'高山五岳，寓意高大稳重'},
+        {ch:'峥',py:'zhēng',mean:'峥嵘，寓意不平凡杰出'},
+        {ch:'岚',py:'lán',mean:'山间雾气，寓意朦胧优美'},
+        {ch:'怡',py:'yí',mean:'愉快和悦，寓意快乐温和'},
+        {ch:'恩',py:'ēn',mean:'恩惠感恩，寓意善良知恩'},
+        {ch:'容',py:'róng',mean:'包容从容，寓意大度优雅'},
+        {ch:'韵',py:'yùn',mean:'韵味韵律，寓意有内涵优美'},
+        {ch:'婉',py:'wǎn',mean:'婉转温婉，寓意温柔优雅'},
+        {ch:'嫣',py:'yān',mean:'美好的样子，寓意美丽动人'},
+        {ch:'瑛',py:'yīng',mean:'美玉的光彩，寓意才华出众'},
+        {ch:'逸',py:'yì',mean:'安逸超逸，寓意自在卓越'},
+    ],
+    '金': [
+        {ch:'铭',py:'míng',mean:'铭记铭刻，寓意牢记杰出'},
+        {ch:'锋',py:'fēng',mean:'锋芒锐利，寓意锐意进取'},
+        {ch:'锐',py:'ruì',mean:'锐利敏锐，寓意精明勇敢'},
+        {ch:'鑫',py:'xīn',mean:'兴盛多金，寓意兴旺发达'},
+        {ch:'锦',py:'jǐn',mean:'锦绣锦缎，寓意美好华丽'},
+        {ch:'铃',py:'líng',mean:'铃铛，寓意悦耳活泼'},
+        {ch:'钰',py:'yù',mean:'珍宝美玉，寓意珍贵'},
+        {ch:'钧',py:'jūn',mean:'古代重量单位，寓意稳重有分量'},
+        {ch:'瑞',py:'ruì',mean:'吉祥瑞气，寓意好运幸福'},
+        {ch:'思',py:'sī',mean:'思考思念，寓意聪慧深情'},
+        {ch:'诗',py:'shī',mean:'诗歌诗意，寓意文采斐然'},
+        {ch:'晨',py:'chén',mean:'清晨朝气，寓意新的开始'},
+        {ch:'初',py:'chū',mean:'开始初心，寓意纯真初心'},
+        {ch:'悦',py:'yuè',mean:'喜悦愉悦，寓意快乐满足'},
+        {ch:'珊',py:'shān',mean:'珊瑚，寓意珍贵美丽'},
+        {ch:'紫',py:'zǐ',mean:'紫色，寓意高贵优雅'},
+        {ch:'静',py:'jìng',mean:'安静平静，寓意沉稳内敛'},
+        {ch:'睿',py:'ruì',mean:'睿智，寓意聪明有远见'},
+        {ch:'然',py:'rán',mean:'自然然而，寓意从容洒脱'},
+        {ch:'成',py:'chéng',mean:'成功成就，寓意事业有成'},
+        {ch:'信',py:'xìn',mean:'诚信信念，寓意可靠坚定'},
+        {ch:'星',py:'xīng',mean:'星星，寓意闪耀出众'},
+        {ch:'青',py:'qīng',mean:'青春青色，寓意年轻活力'},
+    ],
+    '水': [
+        {ch:'涵',py:'hán',mean:'涵养包容，寓意有修养宽厚'},
+        {ch:'淳',py:'chún',mean:'淳朴淳厚，寓意质朴善良'},
+        {ch:'泽',py:'zé',mean:'恩泽润泽，寓意恩惠善良'},
+        {ch:'洁',py:'jié',mean:'清洁高洁，寓意纯洁正直'},
+        {ch:'涛',py:'tāo',mean:'波涛，寓意气势磅礴勇敢'},
+        {ch:'浩',py:'hào',mean:'浩大浩瀚，寓意胸怀宽广'},
+        {ch:'渊',py:'yuān',mean:'深渊渊博，寓意学识深厚'},
+        {ch:'洋',py:'yáng',mean:'海洋，寓意广阔包容'},
+        {ch:'润',py:'rùn',mean:'润泽滋润，寓意温和有恩'},
+        {ch:'沐',py:'mù',mean:'沐浴沐恩，寓意受恩清新'},
+        {ch:'清',py:'qīng',mean:'清澈清白，寓意纯洁明理'},
+        {ch:'溪',py:'xī',mean:'小溪，寓意清澈灵动'},
+        {ch:'澈',py:'chè',mean:'清澈透明，寓意纯净通透'},
+        {ch:'瀚',py:'hàn',mean:'浩瀚，寓意广大博学'},
+        {ch:'汐',py:'xī',mean:'夜晚潮水，寓意优美有节奏'},
+        {ch:'沁',py:'qìn',mean:'沁人心脾，寓意清新舒适'},
+        {ch:'泓',py:'hóng',mean:'深水清澈，寓意深沉清明'},
+        {ch:'博',py:'bó',mean:'博学广博，寓意学识渊博'},
+        {ch:'文',py:'wén',mean:'文化文采，寓意才华横溢'},
+        {ch:'慧',py:'huì',mean:'智慧聪慧，寓意聪明明智'},
+        {ch:'云',py:'yún',mean:'云彩，寓意自由飘逸'},
+        {ch:'雪',py:'xuě',mean:'雪花，寓意纯洁美丽'},
+        {ch:'霏',py:'fēi',mean:'雨雪纷飞，寓意优美浪漫'},
+        {ch:'雯',py:'wén',mean:'花纹云彩，寓意美丽多彩'},
+        {ch:'霖',py:'lín',mean:'甘霖久雨，寓意恩泽福气'},
+    ]
+};
+
+// ============================================================
+// GLOBAL STATE
+// ============================================================
+let currentGender = 'male';
+let isPaid = false;
+let analysisResult = null;
+
+// ============================================================
+// UTILITY FUNCTIONS
+// ============================================================
+function setGender(g) {
+    currentGender = g;
+    document.getElementById('genderMale').className = 'gender-btn' + (g === 'male' ? ' active-male' : '');
+    document.getElementById('genderFemale').className = 'gender-btn' + (g === 'female' ? ' active-female' : '');
+}
+
+function getJDN(year, month, day) {
+    let a = Math.floor((14 - month) / 12);
+    let y = year + 4800 - a;
+    let m = month + 12 * a - 3;
+    return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+}
+
+function getWuXing(stemOrBranch) {
+    let idx = TIAN_GAN.indexOf(stemOrBranch);
+    if (idx >= 0) return WX_GAN[idx];
+    idx = DI_ZHI.indexOf(stemOrBranch);
+    if (idx >= 0) return WX_ZHI[idx];
+    return '';
+}
+
+function getNayin(stemIdx, branchIdx) {
+    let s = stemIdx % 10;
+    let b = branchIdx % 12;
+    let pos = -1;
+    for (let i = 0; i < 60; i++) {
+        if (i % 10 === s && i % 12 === b) { pos = i; break; }
+    }
+    if (pos < 0) return '';
+    return NAYIN[Math.floor(pos / 2)];
+}
+
+// ============================================================
+// BAZI CALCULATION
+// ============================================================
+function calcYearPillar(year, month, day) {
+    let y = year;
+    if (month < 2 || (month === 2 && day < 4)) y = year - 1;
+    let stemIdx = ((y - 4) % 10 + 10) % 10;
+    let branchIdx = ((y - 4) % 12 + 12) % 12;
+    return { stem: stemIdx, branch: branchIdx };
+}
+
+function calcMonthPillar(yearStem, month, day) {
+    let branchIdx = 0;
+    let terms = [
+        { m: 1,  d: 6,  br: 1  },
+        { m: 2,  d: 4,  br: 2  },
+        { m: 3,  d: 6,  br: 3  },
+        { m: 4,  d: 5,  br: 4  },
+        { m: 5,  d: 6,  br: 5  },
+        { m: 6,  d: 6,  br: 6  },
+        { m: 7,  d: 7,  br: 7  },
+        { m: 8,  d: 7,  br: 8  },
+        { m: 9,  d: 8,  br: 9  },
+        { m: 10, d: 8,  br: 10 },
+        { m: 11, d: 7,  br: 11 },
+        { m: 12, d: 7,  br: 0  },
+    ];
+    for (let i = terms.length - 1; i >= 0; i--) {
+        if (month > terms[i].m || (month === terms[i].m && day >= terms[i].d)) {
+            branchIdx = terms[i].br;
+            break;
+        }
+    }
+    let startStems = [2, 4, 6, 8, 0];
+    let yearGroup = yearStem % 5;
+    let baseStem = startStems[yearGroup];
+    let offset = ((branchIdx - 2) % 12 + 12) % 12;
+    let stemIdx = (baseStem + offset) % 10;
+    return { stem: stemIdx, branch: branchIdx };
+}
+
+function calcDayPillar(year, month, day) {
+    let jdn = getJDN(year, month, day);
+    let stemIdx = (jdn + 9) % 10;
+    let branchIdx = (jdn + 1) % 12;
+    return { stem: stemIdx, branch: branchIdx };
+}
+
+function calcHourPillar(dayStem, hour) {
+    let branchIdx;
+    if (hour >= 23 || hour < 1) branchIdx = 0;
+    else branchIdx = Math.floor((hour + 1) / 2);
+    let startStems = [0, 2, 4, 6, 8];
+    let dayGroup = dayStem % 5;
+    let baseStem = startStems[dayGroup];
+    let stemIdx = (baseStem + branchIdx) % 10;
+    return { stem: stemIdx, branch: branchIdx };
+}
+
+// 十神
+function getShiShen(dayStemIdx, targetStemIdx) {
+    let dayWx = WX_GAN[dayStemIdx];
+    let targetWx = WX_GAN[targetStemIdx];
+    let dayYy = dayStemIdx % 2;
+    let targetYy = targetStemIdx % 2;
+    let sameYy = dayYy === targetYy;
+    let wxIdx = WX_NAMES.indexOf(dayWx);
+    let twxIdx = WX_NAMES.indexOf(targetWx);
+
+    if (dayWx === targetWx) return sameYy ? '比肩' : '劫财';
+    if ((twxIdx + 1) % 5 === wxIdx) return sameYy ? '偏印' : '正印';
+    if ((wxIdx + 1) % 5 === twxIdx) return sameYy ? '食神' : '伤官';
+    let keWo = (wxIdx + 4) % 5;
+    if (twxIdx === keWo) return sameYy ? '七杀' : '正官';
+    let woKe = (wxIdx + 2) % 5;
+    if (twxIdx === woKe) return sameYy ? '偏财' : '正财';
+    return '';
+}
+
+// 大运
+function calcDayun(year, month, day, yearStem, monthStem, monthBranch, gender) {
+    let isYangYear = yearStem % 2 === 0;
+    let isMale = gender === 'male';
+    let forward = (isYangYear && isMale) || (!isYangYear && !isMale);
+
+    let terms = [
+        {m:1,d:6},{m:2,d:4},{m:3,d:6},{m:4,d:5},{m:5,d:6},{m:6,d:6},
+        {m:7,d:7},{m:8,d:7},{m:9,d:8},{m:10,d:8},{m:11,d:7},{m:12,d:7}
+    ];
+    let birthDays = month * 30 + day;
+    let nearestTermDays = 0;
+
+    if (forward) {
+        let found = false;
+        for (let t of terms) {
+            let tDays = t.m * 30 + t.d;
+            if (tDays > birthDays) { nearestTermDays = tDays - birthDays; found = true; break; }
+        }
+        if (!found) nearestTermDays = (13 * 30 + 6) - birthDays;
+    } else {
+        for (let i = terms.length - 1; i >= 0; i--) {
+            let tDays = terms[i].m * 30 + terms[i].d;
+            if (tDays < birthDays) { nearestTermDays = birthDays - tDays; break; }
+        }
+        if (nearestTermDays === 0) nearestTermDays = 10;
+    }
+    let startAge = Math.max(1, Math.round(nearestTermDays / 3));
+    let dayuns = [];
+    let s = monthStem, b = monthBranch;
+    for (let i = 0; i < 9; i++) {
+        if (forward) { s = (s + 1) % 10; b = (b + 1) % 12; }
+        else { s = ((s - 1) % 10 + 10) % 10; b = ((b - 1) % 12 + 12) % 12; }
+        dayuns.push({ stem: s, branch: b, startAge: startAge + i * 10, endAge: startAge + (i + 1) * 10 - 1 });
+    }
+    return { dayuns, startAge, forward };
+}
+
+// ============================================================
+// FIVE ELEMENTS ANALYSIS
+// ============================================================
+function analyzeWuXing(pillars) {
+    let counts = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
+    for (let p of pillars) {
+        counts[WX_GAN[p.stem]]++;
+        counts[WX_ZHI[p.branch]]++;
+        let branchChar = DI_ZHI[p.branch];
+        let hidden = CANG_GAN[branchChar] || [];
+        for (let h of hidden) counts[getWuXing(h)] += 0.5;
+    }
+    let max = Math.max(...Object.values(counts));
+    let result = {};
+    for (let wx of WX_NAMES) {
+        let count = counts[wx];
+        let status;
+        if (count === 0) status = 'missing';
+        else if (count <= 1) status = 'weak';
+        else if (count >= 3) status = 'strong';
+        else status = 'normal';
+        result[wx] = { count, status, percent: max > 0 ? (count / (max * 1.2) * 100) : 0 };
+    }
+    return result;
+}
+
+// ============================================================
+// NAME RECOMMENDATION
+// ============================================================
+function recommendNames(surname, wuxingResult, count) {
+    let needed = [];
+    for (let wx of WX_NAMES) {
+        if (wuxingResult[wx].status === 'missing') needed.push(wx);
+    }
+    for (let wx of WX_NAMES) {
+        if (wuxingResult[wx].status === 'weak') needed.push(wx);
+    }
+    if (needed.length === 0) {
+        for (let wx of WX_NAMES) {
+            if (wuxingResult[wx].status !== 'strong') needed.push(wx);
+        }
+    }
+    if (needed.length === 0) needed = [...WX_NAMES];
+
+    let names = [];
+    let usedCombos = new Set();
+
+    for (let i = 0; i < needed.length && names.length < count * 3; i++) {
+        let wx1 = needed[i];
+        let wx2 = needed[(i + 1) % needed.length];
+        let chars1 = shuffle([...(NAME_DB[wx1] || [])]);
+        let chars2 = shuffle([...(NAME_DB[wx2] || [])]);
+
+        for (let c1 of chars1) {
+            for (let c2 of chars2) {
+                if (c1.ch === c2.ch) continue;
+                let key = c1.ch + c2.ch;
+                if (usedCombos.has(key)) continue;
+                usedCombos.add(key);
+                names.push({
+                    fullName: surname + c1.ch + c2.ch,
+                    char1: c1, char2: c2,
+                    wx1: wx1, wx2: wx2,
+                    score: calcNameScore(surname, c1, c2, wx1, wx2)
+                });
+                if (names.length >= count * 3) break;
+            }
+            if (names.length >= count * 3) break;
+        }
+    }
+
+    if (names.length < count) {
+        for (let wx of needed) {
+            let chars = shuffle([...(NAME_DB[wx] || [])]);
+            for (let i = 0; i < chars.length - 1 && names.length < count * 3; i += 2) {
+                let key = chars[i].ch + chars[i+1].ch;
+                if (usedCombos.has(key)) continue;
+                usedCombos.add(key);
+                names.push({
+                    fullName: surname + chars[i].ch + chars[i+1].ch,
+                    char1: chars[i], char2: chars[i+1],
+                    wx1: wx, wx2: wx,
+                    score: calcNameScore(surname, chars[i], chars[i+1], wx, wx)
+                });
+            }
+        }
+    }
+
+    names.sort((a, b) => b.score - a.score);
+    return names.slice(0, count);
+}
+
+function calcNameScore(surname, c1, c2, wx1, wx2) {
+    let score = 80;
+    if (wx1 !== wx2) score += 5;
+    let goodWords = ['才','智','慧','德','仁','义','礼','信','勇','贤','俊','雅','美','善','和','乐','福','贵','安','康'];
+    if (goodWords.some(w => c1.mean.includes(w))) score += 3;
+    if (goodWords.some(w => c2.mean.includes(w))) score += 3;
+    score += Math.floor(Math.random() * 8);
+    return score;
+}
+
+function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// ============================================================
+// MAIN ANALYSIS
+// ============================================================
+function doAnalysis() {
+    let dateStr = document.getElementById('birthDate').value;
+    if (!dateStr) { alert('请选择出生日期'); return; }
+    let surname = document.getElementById('surname').value.trim();
+    if (!surname) { alert('请输入姓氏'); return; }
+
+    let parts = dateStr.split('-');
+    let year = parseInt(parts[0]);
+    let month = parseInt(parts[1]);
+    let day = parseInt(parts[2]);
+    let hour = parseInt(document.getElementById('birthHour').value);
+
+    let yearPillar = calcYearPillar(year, month, day);
+    let monthPillar = calcMonthPillar(yearPillar.stem, month, day);
+    let dayPillar = calcDayPillar(year, month, day);
+    let hourPillar = calcHourPillar(dayPillar.stem, hour);
+
+    let pillars = [yearPillar, monthPillar, dayPillar, hourPillar];
+    let wuxing = analyzeWuXing(pillars);
+
+    let shishen = [];
+    for (let i = 0; i < 4; i++) {
+        shishen.push(i === 2 ? '日主' : getShiShen(dayPillar.stem, pillars[i].stem));
+    }
+
+    let dayunResult = calcDayun(year, month, day, yearPillar.stem, monthPillar.stem, monthPillar.branch, currentGender);
+    let freeNames = recommendNames(surname, wuxing, 3);
+    let premiumNames = recommendNames(surname, wuxing, 10);
+
+    analysisResult = { pillars, wuxing, shishen, dayunResult, freeNames, premiumNames, surname };
+    renderResults();
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderResults() {
+    let r = analysisResult;
+    document.getElementById('results').classList.add('show');
+
+    // Bazi Chart
+    let chartHtml = '';
+    let labels = ['年柱', '月柱', '日柱', '时柱'];
+    for (let i = 0; i < 4; i++) {
+        let p = r.pillars[i];
+        let stemChar = TIAN_GAN[p.stem];
+        let branchChar = DI_ZHI[p.branch];
+        let stemWx = WX_GAN[p.stem];
+        let branchWx = WX_ZHI[p.branch];
+        let nayin = getNayin(p.stem, p.branch);
+        let hidden = CANG_GAN[branchChar] || [];
+        let shengxiao = i === 0 ? (' · ' + SHENG_XIAO_MAP[branchChar]) : '';
+
+        chartHtml += '<div class="pillar">' +
+            '<div class="pillar-label">' + labels[i] + shengxiao + '</div>' +
+            '<div class="pillar-stem ' + WX_STEM_COLORS[stemWx] + '">' + stemChar + '</div>' +
+            '<div class="pillar-branch ' + WX_STEM_COLORS[branchWx] + '">' + branchChar + '</div>' +
+            '<div class="pillar-element ' + WX_COLORS[stemWx] + '">' + stemWx + '</div>' +
+            '<div class="pillar-element ' + WX_COLORS[branchWx] + '">' + branchWx + '</div>' +
+            '<div class="hidden-stems">' + hidden.map(function(h){ return '<span class="' + WX_STEM_COLORS[getWuXing(h)] + '">' + h + '</span>'; }).join('') + '</div>' +
+            '<div class="nayin">' + nayin + '</div>' +
+        '</div>';
+    }
+    document.getElementById('baziChart').innerHTML = chartHtml;
+
+    // Ten Gods
+    let shishenHtml = '';
+    for (let i = 0; i < 4; i++) {
+        shishenHtml += '<div class="shishen-item"><div class="shishen-label">' + labels[i] + '天干</div><div class="shishen-value">' + r.shishen[i] + '</div></div>';
+    }
+    document.getElementById('shishenGrid').innerHTML = shishenHtml;
+
+    // Five Elements Bars
+    let barsHtml = '';
+    let wxEmojis = { '木': '🌳', '火': '🔥', '土': '🏔️', '金': '⚔️', '水': '💧' };
+    let wxBarColors = { '木': '#2ecc71', '火': '#e74c3c', '土': '#d4a017', '金': '#ecf0f1', '水': '#3498db' };
+    for (let wx of WX_NAMES) {
+        let info = r.wuxing[wx];
+        let pct = Math.min(info.percent, 100);
+        barsHtml += '<div class="wuxing-bar-group">' +
+            '<div class="wuxing-bar-label"><span>' + wxEmojis[wx] + ' ' + wx + '</span><span>' + info.count.toFixed(1) + '</span></div>' +
+            '<div class="wuxing-bar"><div class="wuxing-bar-fill" style="width:' + pct + '%;background:' + wxBarColors[wx] + ';"></div></div>' +
+        '</div>';
+    }
+    document.getElementById('wuxingBars').innerHTML = barsHtml;
+
+    // Summary
+    let summaryHtml = '';
+    for (let wx of WX_NAMES) {
+        let info = r.wuxing[wx];
+        let cls = info.status === 'missing' ? 'missing' : (info.status === 'strong' ? 'strong' : (info.status === 'weak' ? 'weak' : ''));
+        let statusText = { 'missing': '❌ 缺', 'weak': '⚠️ 弱', 'strong': '💪 旺', 'normal': '✅ 平衡' };
+        summaryHtml += '<div class="wuxing-tag ' + cls + '" style="border-color:' + wxBarColors[wx] + ';' + (cls !== 'missing' ? 'background:rgba(255,255,255,0.03);' : '') + '">' +
+            wxEmojis[wx] + ' ' + wx + ' ' + statusText[info.status] + '</div>';
+    }
+    let missingWx = WX_NAMES.filter(function(w) { return r.wuxing[w].status === 'missing' || r.wuxing[w].status === 'weak'; });
+    if (missingWx.length > 0) {
+        summaryHtml += '<div style="grid-column:1/-1;margin-top:10px;padding:12px;background:rgba(212,160,23,0.1);border-radius:8px;color:var(--gold-light);font-size:0.95rem;">💡 <b>起名建议：</b>名字中宜补充 <b>' + missingWx.join('、') + '</b> 五行，以达到五行平衡。</div>';
+    }
+    document.getElementById('wuxingSummary').innerHTML = summaryHtml;
+
+    // Dayun
+    let dayunHtml = '<div style="margin-bottom:10px;font-size:0.9rem;color:var(--text-dim);">起运年龄：约 <b style="color:var(--gold)">' + r.dayunResult.startAge + '</b> 岁 · ' + (r.dayunResult.forward ? '顺行' : '逆行') + '</div>';
+    for (let d of r.dayunResult.dayuns) {
+        let stemChar = TIAN_GAN[d.stem];
+        let branchChar = DI_ZHI[d.branch];
+        let wx = WX_GAN[d.stem];
+        dayunHtml += '<div class="dayun-item"><div class="dayun-age">' + d.startAge + '-' + d.endAge + '岁</div><div class="dayun-gz ' + WX_STEM_COLORS[wx] + '">' + stemChar + branchChar + '</div><div class="dayun-el"><span class="pillar-element ' + WX_COLORS[wx] + '" style="font-size:0.7rem;padding:1px 6px;">' + wx + '</span></div></div>';
+    }
+    document.getElementById('dayunList').innerHTML = dayunHtml;
+
+    // Free Names
+    let freeHtml = '';
+    for (let n of r.freeNames) freeHtml += renderNameCard(n);
+    document.getElementById('freeNames').innerHTML = freeHtml;
+
+    // Premium Names
+    let premHtml = '';
+    for (let n of r.premiumNames) premHtml += renderNameCard(n);
+    document.getElementById('premiumNames').innerHTML = premHtml;
+
+    updatePremiumLock();
+    setTimeout(function() { document.getElementById('results').scrollIntoView({ behavior: 'smooth' }); }, 100);
+}
+
+function renderNameCard(n) {
+    return '<div class="name-card">' +
+        '<div class="name-char">' + n.fullName + '</div>' +
+        '<div class="name-pinyin">' + n.char1.py + ' ' + n.char2.py + '</div>' +
+        '<div class="name-meaning">' + n.char1.mean.split('，')[0] + '，' + n.char2.mean.split('，')[0] + '</div>' +
+        '<div class="name-elements"><span class="name-el-tag ' + WX_COLORS[n.wx1] + '">' + n.wx1 + '</span><span class="name-el-tag ' + WX_COLORS[n.wx2] + '">' + n.wx2 + '</span></div>' +
+    '</div>';
+}
+
+function updatePremiumLock() {
+    let lock = document.getElementById('premiumLock');
+    let btn = document.getElementById('premiumBtnWrap');
+    if (isPaid) { lock.classList.remove('locked'); btn.style.display = 'none'; }
+    else { lock.classList.add('locked'); btn.style.display = 'block'; }
+}
+
+// ============================================================
+// PAYMENT
+// ============================================================
+function openPayModal() { document.getElementById('payModal').classList.add('show'); }
+function closePayModal() { document.getElementById('payModal').classList.remove('show'); }
+
+function switchPay(type) {
+    let tabs = document.querySelectorAll('.pay-tab');
+    tabs.forEach(function(t) { t.classList.remove('active'); });
+    event.target.classList.add('active');
+    let qr = document.getElementById('qrCode');
+    if (type === 'wechat') {
+        qr.innerHTML = '<div style="text-align:center;line-height:1.6;"><div style="font-size:2rem;">💚</div><div>微信支付</div><div style="font-size:0.8rem;color:#888;">（演示模式）</div></div>';
+    } else {
+        qr.innerHTML = '<div style="text-align:center;line-height:1.6;"><div style="font-size:2rem;">💙</div><div>支付宝</div><div style="font-size:0.8rem;color:#888;">（演示模式）</div></div>';
+    }
+}
+
+function confirmPay() {
+    if (confirm('确认已完成支付？（演示模式：点击确定即可解锁）')) {
+        isPaid = true;
+        closePayModal();
+        updatePremiumLock();
+        alert('🎉 支付成功！已为您解锁全部精选名字推荐。');
+    }
+}
+
+document.getElementById('payModal').addEventListener('click', function(e) {
+    if (e.target === this) closePayModal();
+});
+</script>
+</body>
+</html>
